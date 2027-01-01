@@ -115,7 +115,7 @@ jobs:
           ref: ${{ inputs.incoming_ref || 'main' }}
           persist-credentials: false
       - name: Set up Pixi
-        uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+        uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
           environments: "wheel"
       - name: Build sdist
@@ -234,7 +234,7 @@ jobs:
 
       - name: Install uv for dependency builds
         if: runner.os != 'Linux'
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # Our custom manylinux images already have all our dependencies installed
       - name: Restore the cached built libraries
@@ -292,7 +292,7 @@ jobs:
             cibw-${{ runner.os }}-
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5
+        uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
         env:
           CANTERA_TEST_DIR: ${{ steps.download-test-files.outputs.test-root }}
           CIBW_ENVIRONMENT_LINUX: CT_SKIP_SLOW=1 CANTERA_TEST_DIR=/host${{ steps.download-test-files.outputs.test-root }}
